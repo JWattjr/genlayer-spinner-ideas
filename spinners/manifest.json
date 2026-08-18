@@ -1,0 +1,81 @@
+{
+  "name": "GenLayer Portal spinners",
+  "version": 1,
+  "javascript": false,
+  "palette": {
+    "carbonVoid": "#070707",
+    "ceramicNode": "#F5F5F5"
+  },
+  "sizes": [
+    20,
+    24,
+    32,
+    48,
+    64,
+    96,
+    148
+  ],
+  "speeds": {
+    "slow": 1.6,
+    "normal": 1.0,
+    "fast": 0.65
+  },
+  "spinners": [
+    {
+      "id": "fill",
+      "order": 1,
+      "label": "Fill",
+      "folder": "01-fill",
+      "html": "fill.html",
+      "svg": "fill.svg",
+      "defaultSize": 96,
+      "cycleSeconds": 2.8,
+      "format": "HTML + CSS/SVG",
+      "javascript": false,
+      "standalone": true,
+      "description": "The mark as a vessel. One waterline crosses all three shapes at once, which is what makes three disconnected polygons read as a single container. The core stays empty for the whole climb and locks solid at the top, and the lock is what releases the pour."
+    },
+    {
+      "id": "flip",
+      "order": 2,
+      "label": "Flip",
+      "folder": "02-flip",
+      "html": "flip.html",
+      "svg": "flip.svg",
+      "defaultSize": 64,
+      "cycleSeconds": 1.1,
+      "format": "HTML + CSS/SVG",
+      "javascript": false,
+      "standalone": true,
+      "description": "The mark as a struck token, flipping on its vertical axis while it bounces. The mark is mirror-symmetric, so half a turn reads as a whole one -- double the revolution for half the motion, and it lands face-on every time."
+    },
+    {
+      "id": "ring",
+      "order": 3,
+      "label": "Ring",
+      "folder": "03-ring",
+      "html": "ring.html",
+      "svg": "ring.svg",
+      "defaultSize": 48,
+      "cycleSeconds": 2.2,
+      "format": "HTML + CSS/SVG",
+      "javascript": false,
+      "standalone": true,
+      "description": "A 24-tick charge meter with the mark held inside. Ticks fill on an eased curve, hold, then chase out the far end, so the loop never visibly resets."
+    },
+    {
+      "id": "register",
+      "order": 4,
+      "label": "Register",
+      "folder": "04-register",
+      "html": "register.html",
+      "svg": "register.svg",
+      "defaultSize": 48,
+      "cycleSeconds": 1.7,
+      "format": "HTML + CSS/SVG",
+      "javascript": false,
+      "standalone": true,
+      "description": "Two halves drift out of alignment and wander, quietly disagreeing, then snap into register and the core lands. Disagreement resolving into agreement, once per loop."
+    }
+  ]
+}

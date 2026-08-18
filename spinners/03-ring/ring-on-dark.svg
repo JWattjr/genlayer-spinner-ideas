@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Loading">
+<title>Ring - GenLayer spinner</title>
+<style>svg{color:#F5F5F5}
+svg{--cycle:2.2s;overflow:visible}
+.ink{fill:currentColor}
+.track{fill:none;stroke:currentColor;stroke-width:9;opacity:var(--gl-track,.26)}
+.arc{fill:none;stroke:currentColor;stroke-width:9;
+stroke-dasharray:257.61;stroke-dashoffset:257.61;animation:arc var(--cycle) infinite}
+.spin{transform-origin:50px 50px;animation:spin calc(var(--cycle)*4) linear infinite}
+.mark{animation:mark var(--cycle) infinite}
+@keyframes arc{
+0%{stroke-dashoffset:257.61;animation-timing-function:cubic-bezier(.42,0,.16,1)}
+50%,60%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.42,0,.16,1)}
+100%{stroke-dashoffset:-257.61}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes mark{
+0%,44%{transform:scale(.93);opacity:.45;animation-timing-function:cubic-bezier(.18,1.8,.4,1)}
+54%{transform:scale(1.1);opacity:1;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+62%,86%{transform:scale(1);opacity:1}
+100%{transform:scale(.93);opacity:.45}}
+@media (prefers-reduced-motion:reduce){
+.arc,.spin,.mark{animation:rm 1.8s ease-in-out infinite!important;transform:none!important}
+@keyframes rm{0%,100%{opacity:.3}50%{opacity:1}}}</style>
+<defs><mask id="ticks" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+<circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-width="9"
+stroke-dasharray="4.4 6.334"/></mask></defs>
+<g class="spin"><g mask="url(#ticks)">
+<circle class="track" cx="50" cy="50" r="41"/>
+<circle class="arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg>

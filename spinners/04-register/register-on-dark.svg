@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Loading">
+<title>Register - GenLayer spinner</title>
+<style>svg{color:#F5F5F5}
+svg{--cycle:1.7s;overflow:visible}
+.ink{fill:currentColor}
+.l{animation:l var(--cycle) infinite}
+.r{animation:r var(--cycle) infinite}
+.core{animation:core var(--cycle) infinite}
+@keyframes l{
+0%{transform:translate(0,0) rotate(0deg);animation-timing-function:cubic-bezier(.32,0,.5,1)}
+28%{transform:translate(-3.4px,-4.2px) rotate(-2.6deg);animation-timing-function:ease-in-out}
+42%{transform:translate(-2.4px,-5.1px) rotate(-1.7deg);animation-timing-function:ease-in-out}
+56%{transform:translate(-4.1px,-3.6px) rotate(-3deg);animation-timing-function:ease-in-out}
+66%{transform:translate(-3.2px,-4.6px) rotate(-2.2deg);animation-timing-function:cubic-bezier(.85,0,.08,1)}
+76%{transform:translate(.8px,.9px) rotate(.6deg);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+84%,100%{transform:translate(0,0) rotate(0deg)}}
+@keyframes r{
+0%{transform:translate(0,0) rotate(0deg);animation-timing-function:cubic-bezier(.32,0,.5,1)}
+28%{transform:translate(3.4px,4.2px) rotate(2.6deg);animation-timing-function:ease-in-out}
+42%{transform:translate(2.4px,5.1px) rotate(1.7deg);animation-timing-function:ease-in-out}
+56%{transform:translate(4.1px,3.6px) rotate(3deg);animation-timing-function:ease-in-out}
+66%{transform:translate(3.2px,4.6px) rotate(2.2deg);animation-timing-function:cubic-bezier(.85,0,.08,1)}
+76%{transform:translate(-.8px,-.9px) rotate(-.6deg);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+84%,100%{transform:translate(0,0) rotate(0deg)}}
+@keyframes core{
+0%{opacity:1;transform:scale(1);animation-timing-function:cubic-bezier(.5,0,.9,.4)}
+14%,70%{opacity:0;transform:scale(.35);animation-timing-function:cubic-bezier(.18,1.8,.4,1)}
+79%{opacity:1;transform:scale(1.22);animation-timing-function:cubic-bezier(.4,0,.2,1)}
+86%,100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+.l,.r,.core{animation:rm 1.8s ease-in-out infinite!important;transform:none!important}
+@keyframes rm{0%,100%{opacity:.3}50%{opacity:1}}}</style>
+<g transform="translate(50 50) scale(.78)">
+<g class="l"><path class="ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="r"><path class="ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="core">
+<path class="ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg>

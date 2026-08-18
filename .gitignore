@@ -1,0 +1,27 @@
+# intermediate SVG masters; build_submission.py copies them into spinners/
+masters/
+
+# reference material, not ours to redistribute
+ref/
+brandpage.html
+jbm.css
+mark.svg
+
+# earlier design-review pages, superseded by index.html
+*.src.html
+build.py
+fill-spinner.html
+flip-spinner.html
+register-ring.html
+quorum-spinner-lab.html
+genlayer-spinners.zip
+
+__pycache__/
+.DS_Store
+
+# base64 intermediates, and the mono only the retired build.py used
+fonts/*.b64
+fonts/jbm.woff2
+
+# local tooling config
+.claude/

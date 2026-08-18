@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Loading">
+<title>Flip - GenLayer spinner</title>
+<style>svg:root{color:#070707}
+@media (prefers-color-scheme:dark){svg:root{color:#F5F5F5}}
+svg{--cycle:1.1s;overflow:visible}
+.ink{fill:currentColor}
+.edge{fill:currentColor;opacity:0;animation:edge var(--cycle) infinite}
+.ground{fill:currentColor;opacity:.16;transform-origin:50px 86px;
+animation:ground var(--cycle) infinite}
+.hop{animation:hop var(--cycle) infinite}
+.flip{animation:flip var(--cycle) linear infinite}
+@keyframes flip{0%{transform:scaleX(1.000)}4%{transform:scaleX(1.000)}8%{transform:scaleX(1.000)}12%{transform:scaleX(0.999)}16%{transform:scaleX(0.997)}20%{transform:scaleX(0.993)}24%{transform:scaleX(0.983)}28%{transform:scaleX(0.963)}32%{transform:scaleX(0.925)}36%{transform:scaleX(0.856)}40%{transform:scaleX(0.731)}44%{transform:scaleX(0.519)}48%{transform:scaleX(0.193)}52%{transform:scaleX(0.193)}56%{transform:scaleX(0.519)}60%{transform:scaleX(0.731)}64%{transform:scaleX(0.856)}68%{transform:scaleX(0.925)}72%{transform:scaleX(0.963)}76%{transform:scaleX(0.983)}80%{transform:scaleX(0.993)}84%{transform:scaleX(0.997)}88%{transform:scaleX(0.999)}92%{transform:scaleX(1.000)}96%{transform:scaleX(1.000)}100%{transform:scaleX(1.000)}}
+@keyframes edge{0%{opacity:0.0}4%{opacity:0.0}8%{opacity:0.0}12%{opacity:0.0}16%{opacity:0.0}20%{opacity:0.0}24%{opacity:0.0}28%{opacity:0.0}32%{opacity:0.0}36%{opacity:0.0}40%{opacity:0.0}44%{opacity:0.0}48%{opacity:0.061}52%{opacity:0.061}56%{opacity:0.0}60%{opacity:0.0}64%{opacity:0.0}68%{opacity:0.0}72%{opacity:0.0}76%{opacity:0.0}80%{opacity:0.0}84%{opacity:0.0}88%{opacity:0.0}92%{opacity:0.0}96%{opacity:0.0}100%{opacity:0.0}}
+@keyframes hop{
+0%{transform:translateY(0) scale(1.14,.86);animation-timing-function:cubic-bezier(.12,.8,.4,1)}
+9%{transform:translateY(-5px) scale(.93,1.09);animation-timing-function:cubic-bezier(.25,.6,.4,1)}
+46%{transform:translateY(-19px) scale(1,1);animation-timing-function:cubic-bezier(.55,0,.85,.42)}
+91%{transform:translateY(-4px) scale(.94,1.08);animation-timing-function:cubic-bezier(.5,0,.92,.5)}
+100%{transform:translateY(0) scale(1.14,.86)}}
+@keyframes ground{
+0%{transform:scaleX(1.3);opacity:.46;animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+16%,88%{transform:scaleX(1);opacity:.14;animation-timing-function:cubic-bezier(.5,0,.9,.5)}
+100%{transform:scaleX(1.3);opacity:.46}}
+@media (prefers-reduced-motion:reduce){
+.hop,.flip,.edge,.ground{animation:rm 1.8s ease-in-out infinite!important;transform:none!important}
+@keyframes rm{0%,100%{opacity:.3}50%{opacity:1}}}</style>
+<rect class="ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="hop">
+<g class="flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg>

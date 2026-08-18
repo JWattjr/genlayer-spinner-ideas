@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Loading">
+<title>Fill - GenLayer spinner</title>
+<style>svg{color:#F5F5F5}
+svg{--cycle:2.8s;overflow:visible}
+.shell{fill:currentColor;opacity:var(--gl-faint,.20)}
+.rim{fill:none;stroke:currentColor;stroke-width:var(--gl-hair,1.1)}
+.liq{fill:currentColor}
+.lock{fill:currentColor}
+.ring{fill:none;stroke:currentColor;stroke-width:2.2;transform-origin:50px 50px}
+.level{animation:level var(--cycle) infinite}
+.surf{animation:surf 1.9s linear infinite}
+.slosh{transform-origin:50px 50px;animation:slosh var(--cycle) ease-in-out infinite}
+.lockg{opacity:0;transform-origin:50px 56.5px;animation:lock var(--cycle) infinite}
+.flare{animation:flare var(--cycle) infinite}
+.ring{animation:ring var(--cycle) infinite}
+@keyframes level{
+0%{transform:translateY(85px);animation-timing-function:cubic-bezier(.4,0,.7,.5)}
+74%{transform:translateY(14px);animation-timing-function:linear}
+88%{transform:translateY(14px);animation-timing-function:cubic-bezier(.88,0,1,.52)}
+96%,100%{transform:translateY(85px)}}
+@keyframes surf{to{transform:translateX(50px)}}
+@keyframes slosh{0%,100%{transform:rotate(1.4deg)}30%{transform:rotate(-1.5deg)}
+62%{transform:rotate(.6deg)}82%{transform:rotate(-.5deg)}
+92%{transform:rotate(-4.6deg)}97%{transform:rotate(1.4deg)}}
+@keyframes lock{
+0%{opacity:0;transform:scale(.45);animation-timing-function:linear}
+72%{opacity:0;transform:scale(.45);animation-timing-function:cubic-bezier(.2,1.5,.4,1)}
+78%{opacity:1;transform:scale(1.18);animation-timing-function:cubic-bezier(.4,0,.2,1)}
+83%,93%{opacity:1;transform:scale(1)}
+98%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(.45)}}
+@keyframes flare{0%,73%{opacity:var(--gl-rim,.34)}78%{opacity:1}
+92%,100%{opacity:var(--gl-rim,.34)}}
+@keyframes ring{0%,76%{transform:scale(.4);opacity:0}
+80%{transform:scale(.48);opacity:.9;animation-timing-function:cubic-bezier(.2,.6,.3,1)}
+94%,100%{transform:scale(1.08);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+.level,.surf,.slosh,.lockg,.flare,.ring{animation:rm 1.8s ease-in-out infinite!important;transform:none!important}
+@keyframes rm{0%,100%{opacity:.3}50%{opacity:1}}}</style>
+<defs>
+<clipPath id="vessel" clipPathUnits="userSpaceOnUse">
+<path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/>
+</clipPath>
+<mask id="men" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><g class="slosh"><g class="level"><g class="surf"><path d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0" fill="none" stroke="#000" stroke-width="1.6"/></g></g></g></mask>
+</defs>
+<g class="shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#vessel)" mask="url(#men)"><g class="slosh"><g class="level"><g class="surf">
+<path class="liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="lockg"><path class="lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="ring" cx="50" cy="50" r="44"/>
+<g class="flare"><g class="rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg>

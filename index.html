@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Four self-contained CSS-animated GenLayer Portal loading spinners.">
+<title>GenLayer Portal spinners</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#FFF;color:#070707;font:400 16px/1.55 system-ui,-apple-system,
+  "Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:56px 24px 80px}
+h1{font-size:34px;letter-spacing:-.03em;margin:0 0 10px}
+.lede{color:#55555f;max-width:64ch;margin:0 0 8px}
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 6px}
+.eyebrow{font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:#8B8B97;margin-bottom:20px}
+section{margin-top:48px;border-top:1px solid #E3E3E9;padding-top:26px}
+.blurb{color:#55555f;max-width:66ch;margin:0 0 18px;font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid #E3E3E9}
+.surface-light{background:#F5F5F5;color:#070707}
+.surface-dark{background:#070707;color:#F5F5F5}
+.pair>div{padding:26px 18px 16px;display:flex;flex-wrap:wrap;align-items:flex-end;
+  justify-content:center;gap:22px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:7px}
+.cell b{font:400 9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.45}
+.files{font:400 12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8B8B97;
+  margin-top:12px}
+.files a{color:#4B4B55;text-decoration:none;border-bottom:1px solid #D8D8E0}
+.files a:hover{color:#070707;border-bottom-color:#070707}
+@media (prefers-color-scheme:dark){.files a{color:#B6B6C0;border-bottom-color:#3A3A45}
+  .files a:hover{color:#fff;border-bottom-color:#fff}}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;white-space:nowrap;clip:rect(0,0,0,0);clip-path:inset(50%)}
+.gl-spinner{--speed:1;--cycle:calc(var(--base)*var(--speed));display:grid;
+  place-items:center;flex:0 0 auto}
+.gl-spinner svg{display:block;width:100%;height:100%;overflow:visible}
+@media (prefers-color-scheme:dark){body{background:#0B0B0F;color:#F2F2F4}
+  .lede,.blurb{color:#A6A6B1}section{border-top-color:#26262F}.pair{border-color:#26262F}}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+
+.fill-shell{fill:currentColor;opacity:var(--gl-faint,.20)}
+.fill-rim{fill:none;stroke:currentColor;stroke-width:var(--gl-hair,1.1)}
+.fill-liq{fill:currentColor}
+.fill-lock{fill:currentColor}
+.fill-ring{fill:none;stroke:currentColor;stroke-width:2.2;transform-origin:50px 50px}
+.fill-level{animation:fill-level var(--cycle) infinite}
+.fill-surf{animation:fill-surf 1.9s linear infinite}
+.fill-slosh{transform-origin:50px 50px;animation:fill-slosh var(--cycle) ease-in-out infinite}
+.fill-lockg{opacity:0;transform-origin:50px 56.5px;animation:fill-lock var(--cycle) infinite}
+.fill-flare{animation:fill-flare var(--cycle) infinite}
+.fill-ring{animation:fill-ring var(--cycle) infinite}
+@keyframes fill-level{
+0%{transform:translateY(85px);animation-timing-function:cubic-bezier(.4,0,.7,.5)}
+74%{transform:translateY(14px);animation-timing-function:linear}
+88%{transform:translateY(14px);animation-timing-function:cubic-bezier(.88,0,1,.52)}
+96%,100%{transform:translateY(85px)}}
+@keyframes fill-surf{to{transform:translateX(50px)}}
+@keyframes fill-slosh{0%,100%{transform:rotate(1.4deg)}30%{transform:rotate(-1.5deg)}
+62%{transform:rotate(.6deg)}82%{transform:rotate(-.5deg)}
+92%{transform:rotate(-4.6deg)}97%{transform:rotate(1.4deg)}}
+@keyframes fill-lock{
+0%{opacity:0;transform:scale(.45);animation-timing-function:linear}
+72%{opacity:0;transform:scale(.45);animation-timing-function:cubic-bezier(.2,1.5,.4,1)}
+78%{opacity:1;transform:scale(1.18);animation-timing-function:cubic-bezier(.4,0,.2,1)}
+83%,93%{opacity:1;transform:scale(1)}
+98%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(.45)}}
+@keyframes fill-flare{0%,73%{opacity:var(--gl-rim,.34)}78%{opacity:1}
+92%,100%{opacity:var(--gl-rim,.34)}}
+@keyframes fill-ring{0%,76%{transform:scale(.4);opacity:0}
+80%{transform:scale(.48);opacity:.9;animation-timing-function:cubic-bezier(.2,.6,.3,1)}
+94%,100%{transform:scale(1.08);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+.fill-level,.fill-surf,.fill-slosh,.fill-lockg,.fill-flare,.fill-ring{animation:fill-rm 1.8s ease-in-out infinite!important;transform:none!important}
+@keyframes fill-rm{0%,100%{opacity:.3}50%{opacity:1}}}
+
+.flip-ink{fill:currentColor}
+.flip-edge{fill:currentColor;opacity:0;animation:flip-edge var(--cycle) infinite}
+.flip-ground{fill:currentColor;opacity:.16;transform-origin:50px 86px;
+animation:flip-ground var(--cycle) infinite}
+.flip-hop{animation:flip-hop var(--cycle) infinite}
+.flip-flip{animation:flip-flip var(--cycle) linear infinite}
+@keyframes flip-flip{0%{transform:scaleX(1.000)}4%{transform:scaleX(1.000)}8%{transform:scaleX(1.000)}12%{transform:scaleX(0.999)}16%{transform:scaleX(0.997)}20%{transform:scaleX(0.993)}24%{transform:scaleX(0.983)}28%{transform:scaleX(0.963)}32%{transform:scaleX(0.925)}36%{transform:scaleX(0.856)}40%{transform:scaleX(0.731)}44%{transform:scaleX(0.519)}48%{transform:scaleX(0.193)}52%{transform:scaleX(0.193)}56%{transform:scaleX(0.519)}60%{transform:scaleX(0.731)}64%{transform:scaleX(0.856)}68%{transform:scaleX(0.925)}72%{transform:scaleX(0.963)}76%{transform:scaleX(0.983)}80%{transform:scaleX(0.993)}84%{transform:scaleX(0.997)}88%{transform:scaleX(0.999)}92%{transform:scaleX(1.000)}96%{transform:scaleX(1.000)}100%{transform:scaleX(1.000)}}
+@keyframes flip-edge{0%{opacity:0.0}4%{opacity:0.0}8%{opacity:0.0}12%{opacity:0.0}16%{opacity:0.0}20%{opacity:0.0}24%{opacity:0.0}28%{opacity:0.0}32%{opacity:0.0}36%{opacity:0.0}40%{opacity:0.0}44%{opacity:0.0}48%{opacity:0.061}52%{opacity:0.061}56%{opacity:0.0}60%{opacity:0.0}64%{opacity:0.0}68%{opacity:0.0}72%{opacity:0.0}76%{opacity:0.0}80%{opacity:0.0}84%{opacity:0.0}88%{opacity:0.0}92%{opacity:0.0}96%{opacity:0.0}100%{opacity:0.0}}
+@keyframes flip-hop{
+0%{transform:translateY(0) scale(1.14,.86);animation-timing-function:cubic-bezier(.12,.8,.4,1)}
+9%{transform:translateY(-5px) scale(.93,1.09);animation-timing-function:cubic-bezier(.25,.6,.4,1)}
+46%{transform:translateY(-19px) scale(1,1);animation-timing-function:cubic-bezier(.55,0,.85,.42)}
+91%{transform:translateY(-4px) scale(.94,1.08);animation-timing-function:cubic-bezier(.5,0,.92,.5)}
+100%{transform:translateY(0) scale(1.14,.86)}}
+@keyframes flip-ground{
+0%{transform:scaleX(1.3);opacity:.46;animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+16%,88%{transform:scaleX(1);opacity:.14;animation-timing-function:cubic-bezier(.5,0,.9,.5)}
+100%{transform:scaleX(1.3);opacity:.46}}
+@media (prefers-reduced-motion:reduce){
+.flip-hop,.flip-flip,.flip-edge,.flip-ground{animation:flip-rm 1.8s ease-in-out infinite!important;transform:none!important}
+@keyframes flip-rm{0%,100%{opacity:.3}50%{opacity:1}}}
+
+.ring-ink{fill:currentColor}
+.ring-track{fill:none;stroke:currentColor;stroke-width:9;opacity:var(--gl-track,.26)}
+.ring-arc{fill:none;stroke:currentColor;stroke-width:9;
+stroke-dasharray:257.61;stroke-dashoffset:257.61;animation:ring-arc var(--cycle) infinite}
+.ring-spin{transform-origin:50px 50px;animation:ring-spin calc(var(--cycle)*4) linear infinite}
+.ring-mark{animation:ring-mark var(--cycle) infinite}
+@keyframes ring-arc{
+0%{stroke-dashoffset:257.61;animation-timing-function:cubic-bezier(.42,0,.16,1)}
+50%,60%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.42,0,.16,1)}
+100%{stroke-dashoffset:-257.61}}
+@keyframes ring-spin{to{transform:rotate(360deg)}}
+@keyframes ring-mark{
+0%,44%{transform:scale(.93);opacity:.45;animation-timing-function:cubic-bezier(.18,1.8,.4,1)}
+54%{transform:scale(1.1);opacity:1;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+62%,86%{transform:scale(1);opacity:1}
+100%{transform:scale(.93);opacity:.45}}
+@media (prefers-reduced-motion:reduce){
+.ring-arc,.ring-spin,.ring-mark{animation:ring-rm 1.8s ease-in-out infinite!important;transform:none!important}
+@keyframes ring-rm{0%,100%{opacity:.3}50%{opacity:1}}}
+
+.register-ink{fill:currentColor}
+.register-l{animation:register-l var(--cycle) infinite}
+.register-r{animation:register-r var(--cycle) infinite}
+.register-core{animation:register-core var(--cycle) infinite}
+@keyframes register-l{
+0%{transform:translate(0,0) rotate(0deg);animation-timing-function:cubic-bezier(.32,0,.5,1)}
+28%{transform:translate(-3.4px,-4.2px) rotate(-2.6deg);animation-timing-function:ease-in-out}
+42%{transform:translate(-2.4px,-5.1px) rotate(-1.7deg);animation-timing-function:ease-in-out}
+56%{transform:translate(-4.1px,-3.6px) rotate(-3deg);animation-timing-function:ease-in-out}
+66%{transform:translate(-3.2px,-4.6px) rotate(-2.2deg);animation-timing-function:cubic-bezier(.85,0,.08,1)}
+76%{transform:translate(.8px,.9px) rotate(.6deg);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+84%,100%{transform:translate(0,0) rotate(0deg)}}
+@keyframes register-r{
+0%{transform:translate(0,0) rotate(0deg);animation-timing-function:cubic-bezier(.32,0,.5,1)}
+28%{transform:translate(3.4px,4.2px) rotate(2.6deg);animation-timing-function:ease-in-out}
+42%{transform:translate(2.4px,5.1px) rotate(1.7deg);animation-timing-function:ease-in-out}
+56%{transform:translate(4.1px,3.6px) rotate(3deg);animation-timing-function:ease-in-out}
+66%{transform:translate(3.2px,4.6px) rotate(2.2deg);animation-timing-function:cubic-bezier(.85,0,.08,1)}
+76%{transform:translate(-.8px,-.9px) rotate(-.6deg);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+84%,100%{transform:translate(0,0) rotate(0deg)}}
+@keyframes register-core{
+0%{opacity:1;transform:scale(1);animation-timing-function:cubic-bezier(.5,0,.9,.4)}
+14%,70%{opacity:0;transform:scale(.35);animation-timing-function:cubic-bezier(.18,1.8,.4,1)}
+79%{opacity:1;transform:scale(1.22);animation-timing-function:cubic-bezier(.4,0,.2,1)}
+86%,100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+.register-l,.register-r,.register-core{animation:register-rm 1.8s ease-in-out infinite!important;transform:none!important}
+@keyframes register-rm{0%,100%{opacity:.3}50%{opacity:1}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><clipPath id="fill-vessel" clipPathUnits="userSpaceOnUse">
+<path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/>
+</clipPath>
+<mask id="fill-men" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><g class="fill-slosh"><g class="fill-level"><g class="fill-surf"><path d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0" fill="none" stroke="#000" stroke-width="1.6"/></g></g></g></mask><mask id="ring-ticks" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+<circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-width="9"
+stroke-dasharray="4.4 6.334"/></mask></svg>
+<div class="wrap">
+<p class="eyebrow">GenLayer Portal &middot; loading states</p>
+<h1>Four spinners</h1>
+<p class="lede">Every one is a self-contained folder: open its HTML and it works, with no
+build step, no JavaScript, no webfont and no network request. Each takes its colour from
+CSS <code>color</code>, so a single file covers Ceramic Node and Carbon Void.</p>
+<p class="lede">Shown at 96, 64, 48, 32, 24 and 20px on both surfaces.</p>
+<section>
+<h2>01 &mdash; Fill</h2>
+<p class="blurb">The mark as a vessel. One waterline crosses all three shapes at once, which is what makes three disconnected polygons read as a single container. The core stays empty for the whole climb and locks solid at the top, and the lock is what releases the pour.</p>
+<div class="pair"><div class="surface-light"><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:96px;height:96px;--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>96</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:64px;height:64px;--gl-faint:.23;--gl-track:.29;--gl-hair:1.35;--gl-rim:.38"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>64</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:48px;height:48px;--gl-faint:.26;--gl-track:.32;--gl-hair:1.6;--gl-rim:.42"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>48</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:32px;height:32px;--gl-faint:.30;--gl-track:.38;--gl-hair:2.1;--gl-rim:.48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>32</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:24px;height:24px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>24</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:20px;height:20px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>20</b></div></div><div class="surface-dark"><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:96px;height:96px;--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>96</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:64px;height:64px;--gl-faint:.23;--gl-track:.29;--gl-hair:1.35;--gl-rim:.38"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>64</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:48px;height:48px;--gl-faint:.26;--gl-track:.32;--gl-hair:1.6;--gl-rim:.42"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>48</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:32px;height:32px;--gl-faint:.30;--gl-track:.38;--gl-hair:2.1;--gl-rim:.48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>32</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:24px;height:24px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>24</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.8s;width:20px;height:20px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="fill-shell"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<g clip-path="url(#fill-vessel)" mask="url(#fill-men)"><g class="fill-slosh"><g class="fill-level"><g class="fill-surf">
+<path class="fill-liq" d="M-50 0c6.25-4.4 18.75-4.4 25 0s18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0 18.75-4.4 25 0 18.75 4.4 25 0V160H-50Z"/>
+</g></g></g></g>
+<g class="fill-lockg"><path class="fill-lock" transform="translate(14.8 16.9) scale(.72)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/></g>
+<circle class="fill-ring" cx="50" cy="50" r="44"/>
+<g class="fill-flare"><g class="fill-rim"><path transform="translate(14.8 16.9) scale(.72)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path transform="translate(14.8 16.9) scale(.72)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g></g>
+</svg><span class="sr-only">Loading</span></div><b>20</b></div></div></div>
+<p class="files"><a href="spinners/01-fill/fill.html">fill.html</a> &nbsp;&middot;&nbsp;
+<a href="spinners/01-fill/fill.svg">fill.svg</a> &nbsp;&middot;&nbsp;
+<a href="spinners/01-fill/README.txt">README</a></p>
+</section>
+<section>
+<h2>02 &mdash; Flip</h2>
+<p class="blurb">The mark as a struck token, flipping on its vertical axis while it bounces. The mark is mirror-symmetric, so half a turn reads as a whole one -- double the revolution for half the motion, and it lands face-on every time.</p>
+<div class="pair"><div class="surface-light"><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:96px;height:96px;--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>96</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:64px;height:64px;--gl-faint:.23;--gl-track:.29;--gl-hair:1.35;--gl-rim:.38"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>64</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:48px;height:48px;--gl-faint:.26;--gl-track:.32;--gl-hair:1.6;--gl-rim:.42"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>48</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:32px;height:32px;--gl-faint:.30;--gl-track:.38;--gl-hair:2.1;--gl-rim:.48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>32</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:24px;height:24px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>24</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:20px;height:20px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>20</b></div></div><div class="surface-dark"><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:96px;height:96px;--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>96</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:64px;height:64px;--gl-faint:.23;--gl-track:.29;--gl-hair:1.35;--gl-rim:.38"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>64</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:48px;height:48px;--gl-faint:.26;--gl-track:.32;--gl-hair:1.6;--gl-rim:.42"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>48</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:32px;height:32px;--gl-faint:.30;--gl-track:.38;--gl-hair:2.1;--gl-rim:.48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>32</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:24px;height:24px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>24</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.1s;width:20px;height:20px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span></div><b>20</b></div></div></div>
+<p class="files"><a href="spinners/02-flip/flip.html">flip.html</a> &nbsp;&middot;&nbsp;
+<a href="spinners/02-flip/flip.svg">flip.svg</a> &nbsp;&middot;&nbsp;
+<a href="spinners/02-flip/README.txt">README</a></p>
+</section>
+<section>
+<h2>03 &mdash; Ring</h2>
+<p class="blurb">A 24-tick charge meter with the mark held inside. Ticks fill on an eased curve, hold, then chase out the far end, so the loop never visibly resets.</p>
+<div class="pair"><div class="surface-light"><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:96px;height:96px;--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>96</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:64px;height:64px;--gl-faint:.23;--gl-track:.29;--gl-hair:1.35;--gl-rim:.38"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>64</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:48px;height:48px;--gl-faint:.26;--gl-track:.32;--gl-hair:1.6;--gl-rim:.42"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>48</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:32px;height:32px;--gl-faint:.30;--gl-track:.38;--gl-hair:2.1;--gl-rim:.48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>32</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:24px;height:24px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>24</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:20px;height:20px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>20</b></div></div><div class="surface-dark"><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:96px;height:96px;--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>96</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:64px;height:64px;--gl-faint:.23;--gl-track:.29;--gl-hair:1.35;--gl-rim:.38"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>64</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:48px;height:48px;--gl-faint:.26;--gl-track:.32;--gl-hair:1.6;--gl-rim:.42"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>48</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:32px;height:32px;--gl-faint:.30;--gl-track:.38;--gl-hair:2.1;--gl-rim:.48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>32</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:24px;height:24px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>24</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:2.2s;width:20px;height:20px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+
+<g class="ring-spin"><g mask="url(#ring-ticks)">
+<circle class="ring-track" cx="50" cy="50" r="41"/>
+<circle class="ring-arc" cx="50" cy="50" r="41" transform="rotate(-90 50 50)"/>
+</g></g>
+<g transform="translate(50 50) scale(.33)"><g class="ring-mark">
+<g transform="translate(-48.88 -45.965)">
+<path class="ring-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="ring-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="ring-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g></g>
+</svg><span class="sr-only">Loading</span></div><b>20</b></div></div></div>
+<p class="files"><a href="spinners/03-ring/ring.html">ring.html</a> &nbsp;&middot;&nbsp;
+<a href="spinners/03-ring/ring.svg">ring.svg</a> &nbsp;&middot;&nbsp;
+<a href="spinners/03-ring/README.txt">README</a></p>
+</section>
+<section>
+<h2>04 &mdash; Register</h2>
+<p class="blurb">Two halves drift out of alignment and wander, quietly disagreeing, then snap into register and the core lands. Disagreement resolving into agreement, once per loop.</p>
+<div class="pair"><div class="surface-light"><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:96px;height:96px;--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>96</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:64px;height:64px;--gl-faint:.23;--gl-track:.29;--gl-hair:1.35;--gl-rim:.38"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>64</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:48px;height:48px;--gl-faint:.26;--gl-track:.32;--gl-hair:1.6;--gl-rim:.42"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>48</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:32px;height:32px;--gl-faint:.30;--gl-track:.38;--gl-hair:2.1;--gl-rim:.48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>32</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:24px;height:24px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>24</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:20px;height:20px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>20</b></div></div><div class="surface-dark"><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:96px;height:96px;--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>96</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:64px;height:64px;--gl-faint:.23;--gl-track:.29;--gl-hair:1.35;--gl-rim:.38"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>64</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:48px;height:48px;--gl-faint:.26;--gl-track:.32;--gl-hair:1.6;--gl-rim:.42"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>48</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:32px;height:32px;--gl-faint:.30;--gl-track:.38;--gl-hair:2.1;--gl-rim:.48"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>32</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:24px;height:24px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>24</b></div><div class="cell"><div class="gl-spinner" role="status" aria-label="Loading" style="--base:1.7s;width:20px;height:20px;--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span></div><b>20</b></div></div></div>
+<p class="files"><a href="spinners/04-register/register.html">register.html</a> &nbsp;&middot;&nbsp;
+<a href="spinners/04-register/register.svg">register.svg</a> &nbsp;&middot;&nbsp;
+<a href="spinners/04-register/README.txt">README</a></p>
+</section>
+</div>
+</body>
+</html>

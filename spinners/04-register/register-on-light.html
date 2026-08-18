@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Self-contained CSS-animated Register GenLayer loading spinner.">
+<title>Register - GenLayer spinner</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;min-height:100vh;display:grid;place-items:center;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body.surface-light{background:#F5F5F5;color:#070707}
+body.surface-dark{background:#070707;color:#F5F5F5}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;white-space:nowrap;clip:rect(0,0,0,0);clip-path:inset(50%)}
+
+/* the spinner inherits `color`, so one file covers light and dark */
+.gl-spinner{--base:1.7s;--speed:1;--cycle:calc(var(--base)*var(--speed));
+  display:grid;place-items:center;width:48px;height:48px;flex:0 0 auto}
+.gl-spinner svg{display:block;width:100%;height:100%;overflow:visible}
+.gl-spinner.size-20{width:20px;height:20px}
+.gl-spinner.size-24{width:24px;height:24px}
+.gl-spinner.size-32{width:32px;height:32px}
+.gl-spinner.size-48{width:48px;height:48px}
+.gl-spinner.size-64{width:64px;height:64px}
+.gl-spinner.size-96{width:96px;height:96px}
+.gl-spinner.size-148{width:148px;height:148px}
+.gl-spinner.speed-slow{--speed:1.6}
+.gl-spinner.speed-normal{--speed:1}
+.gl-spinner.speed-fast{--speed:.65}
+
+/* Faint parts are tuned for large sizes and wash out when the whole mark is
+   28px on a white card. Each size class lifts them back to legible. */
+.gl-spinner.size-20{--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55}
+.gl-spinner.size-24{--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55}
+.gl-spinner.size-32{--gl-faint:.30;--gl-track:.38;--gl-hair:2.1;--gl-rim:.48}
+.gl-spinner.size-48{--gl-faint:.26;--gl-track:.32;--gl-hair:1.6;--gl-rim:.42}
+.gl-spinner.size-64{--gl-faint:.23;--gl-track:.29;--gl-hair:1.35;--gl-rim:.38}
+.gl-spinner.size-96{--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34}
+.gl-spinner.size-148{--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34}
+
+.register-ink{fill:currentColor}
+.register-l{animation:register-l var(--cycle) infinite}
+.register-r{animation:register-r var(--cycle) infinite}
+.register-core{animation:register-core var(--cycle) infinite}
+@keyframes register-l{
+0%{transform:translate(0,0) rotate(0deg);animation-timing-function:cubic-bezier(.32,0,.5,1)}
+28%{transform:translate(-3.4px,-4.2px) rotate(-2.6deg);animation-timing-function:ease-in-out}
+42%{transform:translate(-2.4px,-5.1px) rotate(-1.7deg);animation-timing-function:ease-in-out}
+56%{transform:translate(-4.1px,-3.6px) rotate(-3deg);animation-timing-function:ease-in-out}
+66%{transform:translate(-3.2px,-4.6px) rotate(-2.2deg);animation-timing-function:cubic-bezier(.85,0,.08,1)}
+76%{transform:translate(.8px,.9px) rotate(.6deg);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+84%,100%{transform:translate(0,0) rotate(0deg)}}
+@keyframes register-r{
+0%{transform:translate(0,0) rotate(0deg);animation-timing-function:cubic-bezier(.32,0,.5,1)}
+28%{transform:translate(3.4px,4.2px) rotate(2.6deg);animation-timing-function:ease-in-out}
+42%{transform:translate(2.4px,5.1px) rotate(1.7deg);animation-timing-function:ease-in-out}
+56%{transform:translate(4.1px,3.6px) rotate(3deg);animation-timing-function:ease-in-out}
+66%{transform:translate(3.2px,4.6px) rotate(2.2deg);animation-timing-function:cubic-bezier(.85,0,.08,1)}
+76%{transform:translate(-.8px,-.9px) rotate(-.6deg);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+84%,100%{transform:translate(0,0) rotate(0deg)}}
+@keyframes register-core{
+0%{opacity:1;transform:scale(1);animation-timing-function:cubic-bezier(.5,0,.9,.4)}
+14%,70%{opacity:0;transform:scale(.35);animation-timing-function:cubic-bezier(.18,1.8,.4,1)}
+79%{opacity:1;transform:scale(1.22);animation-timing-function:cubic-bezier(.4,0,.2,1)}
+86%,100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+.register-l,.register-r,.register-core{animation:register-rm 1.8s ease-in-out infinite!important;transform:none!important}
+@keyframes register-rm{0%,100%{opacity:.3}50%{opacity:1}}}
+</style>
+</head>
+<body class="surface-light">
+<main>
+<h1 class="sr-only">Register - GenLayer loading spinner</h1>
+<div class="gl-spinner size-48 speed-normal" role="status" aria-label="Loading">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<g transform="translate(50 50) scale(.78)">
+<g class="register-l"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/></g>
+<g class="register-r"><path class="register-ink" transform="translate(-48.88 -45.965)" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/></g>
+<g transform="translate(0 9.4)"><g class="register-core">
+<path class="register-ink" transform="translate(-48.88 -55.365)" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+</g>
+</svg><span class="sr-only">Loading</span>
+</div>
+</main>
+</body>
+</html>

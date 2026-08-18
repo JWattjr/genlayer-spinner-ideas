@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Self-contained CSS-animated Flip GenLayer loading spinner.">
+<title>Flip - GenLayer spinner</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;min-height:100vh;display:grid;place-items:center;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body.surface-light{background:#F5F5F5;color:#070707}
+body.surface-dark{background:#070707;color:#F5F5F5}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;white-space:nowrap;clip:rect(0,0,0,0);clip-path:inset(50%)}
+
+/* the spinner inherits `color`, so one file covers light and dark */
+.gl-spinner{--base:1.1s;--speed:1;--cycle:calc(var(--base)*var(--speed));
+  display:grid;place-items:center;width:64px;height:64px;flex:0 0 auto}
+.gl-spinner svg{display:block;width:100%;height:100%;overflow:visible}
+.gl-spinner.size-20{width:20px;height:20px}
+.gl-spinner.size-24{width:24px;height:24px}
+.gl-spinner.size-32{width:32px;height:32px}
+.gl-spinner.size-48{width:48px;height:48px}
+.gl-spinner.size-64{width:64px;height:64px}
+.gl-spinner.size-96{width:96px;height:96px}
+.gl-spinner.size-148{width:148px;height:148px}
+.gl-spinner.speed-slow{--speed:1.6}
+.gl-spinner.speed-normal{--speed:1}
+.gl-spinner.speed-fast{--speed:.65}
+
+/* Faint parts are tuned for large sizes and wash out when the whole mark is
+   28px on a white card. Each size class lifts them back to legible. */
+.gl-spinner.size-20{--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55}
+.gl-spinner.size-24{--gl-faint:.34;--gl-track:.42;--gl-hair:2.6;--gl-rim:.55}
+.gl-spinner.size-32{--gl-faint:.30;--gl-track:.38;--gl-hair:2.1;--gl-rim:.48}
+.gl-spinner.size-48{--gl-faint:.26;--gl-track:.32;--gl-hair:1.6;--gl-rim:.42}
+.gl-spinner.size-64{--gl-faint:.23;--gl-track:.29;--gl-hair:1.35;--gl-rim:.38}
+.gl-spinner.size-96{--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34}
+.gl-spinner.size-148{--gl-faint:.20;--gl-track:.26;--gl-hair:1.1;--gl-rim:.34}
+
+.flip-ink{fill:currentColor}
+.flip-edge{fill:currentColor;opacity:0;animation:flip-edge var(--cycle) infinite}
+.flip-ground{fill:currentColor;opacity:.16;transform-origin:50px 86px;
+animation:flip-ground var(--cycle) infinite}
+.flip-hop{animation:flip-hop var(--cycle) infinite}
+.flip-flip{animation:flip-flip var(--cycle) linear infinite}
+@keyframes flip-flip{0%{transform:scaleX(1.000)}4%{transform:scaleX(1.000)}8%{transform:scaleX(1.000)}12%{transform:scaleX(0.999)}16%{transform:scaleX(0.997)}20%{transform:scaleX(0.993)}24%{transform:scaleX(0.983)}28%{transform:scaleX(0.963)}32%{transform:scaleX(0.925)}36%{transform:scaleX(0.856)}40%{transform:scaleX(0.731)}44%{transform:scaleX(0.519)}48%{transform:scaleX(0.193)}52%{transform:scaleX(0.193)}56%{transform:scaleX(0.519)}60%{transform:scaleX(0.731)}64%{transform:scaleX(0.856)}68%{transform:scaleX(0.925)}72%{transform:scaleX(0.963)}76%{transform:scaleX(0.983)}80%{transform:scaleX(0.993)}84%{transform:scaleX(0.997)}88%{transform:scaleX(0.999)}92%{transform:scaleX(1.000)}96%{transform:scaleX(1.000)}100%{transform:scaleX(1.000)}}
+@keyframes flip-edge{0%{opacity:0.0}4%{opacity:0.0}8%{opacity:0.0}12%{opacity:0.0}16%{opacity:0.0}20%{opacity:0.0}24%{opacity:0.0}28%{opacity:0.0}32%{opacity:0.0}36%{opacity:0.0}40%{opacity:0.0}44%{opacity:0.0}48%{opacity:0.061}52%{opacity:0.061}56%{opacity:0.0}60%{opacity:0.0}64%{opacity:0.0}68%{opacity:0.0}72%{opacity:0.0}76%{opacity:0.0}80%{opacity:0.0}84%{opacity:0.0}88%{opacity:0.0}92%{opacity:0.0}96%{opacity:0.0}100%{opacity:0.0}}
+@keyframes flip-hop{
+0%{transform:translateY(0) scale(1.14,.86);animation-timing-function:cubic-bezier(.12,.8,.4,1)}
+9%{transform:translateY(-5px) scale(.93,1.09);animation-timing-function:cubic-bezier(.25,.6,.4,1)}
+46%{transform:translateY(-19px) scale(1,1);animation-timing-function:cubic-bezier(.55,0,.85,.42)}
+91%{transform:translateY(-4px) scale(.94,1.08);animation-timing-function:cubic-bezier(.5,0,.92,.5)}
+100%{transform:translateY(0) scale(1.14,.86)}}
+@keyframes flip-ground{
+0%{transform:scaleX(1.3);opacity:.46;animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+16%,88%{transform:scaleX(1);opacity:.14;animation-timing-function:cubic-bezier(.5,0,.9,.5)}
+100%{transform:scaleX(1.3);opacity:.46}}
+@media (prefers-reduced-motion:reduce){
+.flip-hop,.flip-flip,.flip-edge,.flip-ground{animation:flip-rm 1.8s ease-in-out infinite!important;transform:none!important}
+@keyframes flip-rm{0%,100%{opacity:.3}50%{opacity:1}}}
+</style>
+</head>
+<body class="surface-dark">
+<main>
+<h1 class="sr-only">Flip - GenLayer loading spinner</h1>
+<div class="gl-spinner size-64 speed-normal" role="status" aria-label="Loading">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<rect class="flip-ground" x="30" y="85.4" width="40" height="1.2"/>
+<g transform="translate(50 86)"><g class="flip-hop">
+<g class="flip-flip"><g transform="scale(.631) translate(-48.88 -91.93)">
+<path class="flip-ink" d="M44.26 32.35 27.72 67.12 43.29 74.9 0 91.93 44.26 0Z"/><path class="flip-ink" d="M53.5 32.35 70.04 67.12 54.47 74.9 97.76 91.93 53.5 0Z"/><path class="flip-ink" d="M48.64 43.78 58.33 62.94 48.64 67.69 39.47 62.92Z"/>
+</g></g>
+<path class="flip-edge" d="M-1.2 0-.7-58 .7-58 1.2 0Z"/>
+</g></g>
+</svg><span class="sr-only">Loading</span>
+</div>
+</main>
+</body>
+</html>
